@@ -1,0 +1,50 @@
+{
+  "name": "RollCall",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "session": {
+      "type": "string",
+      "enum": [
+        "morning",
+        "evening",
+        "night"
+      ],
+      "default": "morning"
+    },
+    "dormitory": {
+      "type": "string"
+    },
+    "student_id": {
+      "type": "string"
+    },
+    "student_name": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "present",
+        "absent",
+        "sick",
+        "on_leave"
+      ],
+      "default": "present"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "recorded_by": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "date",
+    "session",
+    "student_id",
+    "student_name"
+  ]
+}

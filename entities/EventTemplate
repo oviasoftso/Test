@@ -1,0 +1,72 @@
+{
+  "name": "EventTemplate",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "sports_day",
+        "exam_week",
+        "prize_giving",
+        "assembly",
+        "cultural",
+        "trip",
+        "camp",
+        "other"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "slots": {
+      "type": "array",
+      "description": "Template time blocks",
+      "items": {
+        "type": "object",
+        "properties": {
+          "start_time": {
+            "type": "string"
+          },
+          "end_time": {
+            "type": "string"
+          },
+          "activity": {
+            "type": "string"
+          },
+          "venue_placeholder": {
+            "type": "string"
+          },
+          "slot_type": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "venues_needed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "supervisor_roles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "used_count": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "name",
+    "event_type"
+  ]
+}

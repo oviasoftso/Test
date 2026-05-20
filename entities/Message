@@ -1,0 +1,46 @@
+{
+  "name": "Message",
+  "type": "object",
+  "properties": {
+    "from_id": {
+      "type": "string",
+      "description": "Sender user ID"
+    },
+    "from_name": {
+      "type": "string",
+      "description": "Sender name"
+    },
+    "to_id": {
+      "type": "string",
+      "description": "Recipient user ID"
+    },
+    "to_name": {
+      "type": "string",
+      "description": "Recipient name"
+    },
+    "subject": {
+      "type": "string",
+      "description": "Message subject"
+    },
+    "body": {
+      "type": "string",
+      "description": "Message body"
+    },
+    "is_read": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether message has been read"
+    },
+    "attachment_url": {
+      "type": "string",
+      "description": "Attachment URL"
+    }
+  },
+  "required": [
+    "from_id",
+    "from_name",
+    "to_id",
+    "to_name",
+    "body"
+  ]
+}

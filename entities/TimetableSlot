@@ -1,0 +1,86 @@
+{
+  "name": "TimetableSlot",
+  "type": "object",
+  "properties": {
+    "timetable_type": {
+      "type": "string",
+      "enum": [
+        "lesson",
+        "exam",
+        "sports",
+        "custom"
+      ],
+      "default": "lesson",
+      "description": "Type of timetable slot"
+    },
+    "day": {
+      "type": "string",
+      "enum": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "description": "Day of the week"
+    },
+    "period": {
+      "type": "number",
+      "description": "Period number 1-10"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Specific date (for exams/sports)"
+    },
+    "subject": {
+      "type": "string",
+      "description": "Subject name"
+    },
+    "teacher_id": {
+      "type": "string",
+      "description": "Assigned teacher user ID"
+    },
+    "teacher_name": {
+      "type": "string",
+      "description": "Teacher name"
+    },
+    "class_id": {
+      "type": "string",
+      "description": "Class ID"
+    },
+    "class_name": {
+      "type": "string",
+      "description": "Class name"
+    },
+    "room": {
+      "type": "string",
+      "description": "Room/venue"
+    },
+    "period_start": {
+      "type": "string",
+      "description": "Period start time"
+    },
+    "period_end": {
+      "type": "string",
+      "description": "Period end time"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Extra notes"
+    },
+    "ai_generated": {
+      "type": "boolean",
+      "default": false,
+      "description": "Was this slot AI generated"
+    }
+  },
+  "required": [
+    "day",
+    "period",
+    "subject",
+    "class_id",
+    "class_name"
+  ]
+}

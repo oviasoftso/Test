@@ -1,0 +1,46 @@
+{
+  "name": "AttendanceLog",
+  "type": "object",
+  "properties": {
+    "teacher_id": {
+      "type": "string",
+      "description": "Teacher user ID"
+    },
+    "teacher_name": {
+      "type": "string",
+      "description": "Teacher name"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Attendance date"
+    },
+    "check_in_time": {
+      "type": "string",
+      "description": "Check-in time"
+    },
+    "check_out_time": {
+      "type": "string",
+      "description": "Check-out time"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "present",
+        "late",
+        "absent"
+      ],
+      "default": "present",
+      "description": "Attendance status"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes"
+    }
+  },
+  "required": [
+    "teacher_id",
+    "teacher_name",
+    "date"
+  ]
+}

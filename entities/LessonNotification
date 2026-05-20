@@ -1,0 +1,52 @@
+{
+  "name": "LessonNotification",
+  "type": "object",
+  "properties": {
+    "teacher_id": {
+      "type": "string"
+    },
+    "teacher_name": {
+      "type": "string"
+    },
+    "subject": {
+      "type": "string"
+    },
+    "class_name": {
+      "type": "string"
+    },
+    "room": {
+      "type": "string"
+    },
+    "period": {
+      "type": "number"
+    },
+    "period_start": {
+      "type": "string"
+    },
+    "period_end": {
+      "type": "string"
+    },
+    "day": {
+      "type": "string"
+    },
+    "is_read": {
+      "type": "boolean",
+      "default": false
+    },
+    "notification_type": {
+      "type": "string",
+      "enum": [
+        "lesson_reminder",
+        "next_class",
+        "timetable_updated"
+      ],
+      "default": "lesson_reminder"
+    }
+  },
+  "required": [
+    "teacher_id",
+    "subject",
+    "class_name",
+    "period"
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "name": "Task",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Task title"
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed description"
+    },
+    "assigned_to_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Assigned teacher user IDs"
+    },
+    "assigned_to_names": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Assigned teacher names"
+    },
+    "deadline": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Task deadline"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "urgent"
+      ],
+      "default": "medium",
+      "description": "Priority level"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "acknowledged",
+        "in_progress",
+        "completed",
+        "overdue"
+      ],
+      "default": "pending",
+      "description": "Task status"
+    },
+    "require_acknowledgment": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether teacher must acknowledge"
+    },
+    "attachment_url": {
+      "type": "string",
+      "description": "Attached file URL"
+    },
+    "proof_url": {
+      "type": "string",
+      "description": "Completion proof URL"
+    },
+    "completion_note": {
+      "type": "string",
+      "description": "Note when completing task"
+    },
+    "acknowledged_by": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of teacher IDs who acknowledged"
+    }
+  },
+  "required": [
+    "title",
+    "priority"
+  ]
+}

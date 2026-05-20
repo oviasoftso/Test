@@ -1,0 +1,47 @@
+{
+  "name": "SMSLog",
+  "type": "object",
+  "properties": {
+    "recipient_name": {
+      "type": "string"
+    },
+    "recipient_phone": {
+      "type": "string"
+    },
+    "student_name": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    },
+    "message_type": {
+      "type": "string",
+      "enum": [
+        "leave_approved",
+        "leave_rejected",
+        "absence_alert",
+        "discipline_notice",
+        "clinic_alert",
+        "general"
+      ],
+      "default": "general"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "queued",
+        "sent",
+        "failed"
+      ],
+      "default": "queued"
+    },
+    "sent_by": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "recipient_phone",
+    "message",
+    "student_name"
+  ]
+}

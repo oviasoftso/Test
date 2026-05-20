@@ -1,0 +1,61 @@
+{
+  "name": "LeaveRequest",
+  "type": "object",
+  "properties": {
+    "teacher_id": {
+      "type": "string",
+      "description": "Teacher user ID"
+    },
+    "teacher_name": {
+      "type": "string",
+      "description": "Teacher name"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Leave start date"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Leave end date"
+    },
+    "reason": {
+      "type": "string",
+      "description": "Reason for leave"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "sick",
+        "personal",
+        "family",
+        "professional",
+        "other"
+      ],
+      "description": "Leave type"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "pending",
+      "description": "Approval status"
+    },
+    "reviewer_notes": {
+      "type": "string",
+      "description": "Notes from approver"
+    }
+  },
+  "required": [
+    "teacher_id",
+    "teacher_name",
+    "start_date",
+    "end_date",
+    "reason",
+    "type"
+  ]
+}

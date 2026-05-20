@@ -1,0 +1,53 @@
+{
+  "name": "BoardingStudent",
+  "type": "object",
+  "properties": {
+    "student_name": {
+      "type": "string"
+    },
+    "class_name": {
+      "type": "string"
+    },
+    "form": {
+      "type": "string",
+      "enum": [
+        "Form 1",
+        "Form 2",
+        "Form 3",
+        "Form 4",
+        "Lower Six",
+        "Upper Six"
+      ]
+    },
+    "dormitory": {
+      "type": "string"
+    },
+    "bed_number": {
+      "type": "string"
+    },
+    "parent_name": {
+      "type": "string"
+    },
+    "parent_phone": {
+      "type": "string"
+    },
+    "medical_notes": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "present",
+        "on_leave",
+        "absent",
+        "sick"
+      ],
+      "default": "present"
+    }
+  },
+  "required": [
+    "student_name",
+    "class_name",
+    "dormitory"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "name": "DisciplineLog",
+  "type": "object",
+  "properties": {
+    "student_name": {
+      "type": "string"
+    },
+    "class_name": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "offense": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "minor",
+        "moderate",
+        "serious"
+      ],
+      "default": "minor"
+    },
+    "action_taken": {
+      "type": "string"
+    },
+    "reported_by": {
+      "type": "string"
+    },
+    "parent_notified": {
+      "type": "boolean",
+      "default": false
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "resolved",
+        "escalated"
+      ],
+      "default": "open"
+    }
+  },
+  "required": [
+    "student_name",
+    "date",
+    "offense"
+  ]
+}

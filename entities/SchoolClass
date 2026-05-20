@@ -1,0 +1,57 @@
+{
+  "name": "SchoolClass",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Class name e.g. 1A1, 3A2, Lower Six - Sciences"
+    },
+    "form": {
+      "type": "string",
+      "enum": [
+        "Form 1",
+        "Form 2",
+        "Form 3",
+        "Form 4",
+        "Lower Six",
+        "Upper Six"
+      ],
+      "description": "Form level"
+    },
+    "stream": {
+      "type": "string",
+      "enum": [
+        "General",
+        "Sciences",
+        "Arts",
+        "Commercials"
+      ],
+      "description": "Stream/combination"
+    },
+    "class_teacher_id": {
+      "type": "string",
+      "description": "Assigned class teacher user ID"
+    },
+    "class_teacher_name": {
+      "type": "string",
+      "description": "Class teacher name"
+    },
+    "student_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Number of students"
+    },
+    "subjects": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of subjects taught in this class"
+    }
+  },
+  "required": [
+    "name",
+    "form",
+    "stream"
+  ]
+}

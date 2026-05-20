@@ -1,0 +1,91 @@
+{
+  "name": "StudentObservation",
+  "type": "object",
+  "properties": {
+    "student_name": {
+      "type": "string"
+    },
+    "class_name": {
+      "type": "string"
+    },
+    "teacher_id": {
+      "type": "string"
+    },
+    "teacher_name": {
+      "type": "string"
+    },
+    "subject": {
+      "type": "string"
+    },
+    "term": {
+      "type": "string",
+      "enum": [
+        "Term 1",
+        "Term 2",
+        "Term 3"
+      ],
+      "default": "Term 1"
+    },
+    "current_grade": {
+      "type": "string",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "U"
+      ]
+    },
+    "academic_trend": {
+      "type": "string",
+      "enum": [
+        "improving",
+        "stable",
+        "declining"
+      ],
+      "default": "stable"
+    },
+    "strengths": {
+      "type": "string"
+    },
+    "concerns": {
+      "type": "string"
+    },
+    "behaviour_rating": {
+      "type": "string",
+      "enum": [
+        "excellent",
+        "good",
+        "fair",
+        "poor"
+      ],
+      "default": "good"
+    },
+    "attendance_note": {
+      "type": "string"
+    },
+    "talking_points": {
+      "type": "string"
+    },
+    "parent_action_needed": {
+      "type": "boolean",
+      "default": false
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "urgent"
+      ],
+      "default": "low"
+    }
+  },
+  "required": [
+    "student_name",
+    "class_name",
+    "subject"
+  ]
+}

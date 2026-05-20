@@ -1,0 +1,77 @@
+{
+  "name": "SchoolEvent",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Event name"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "sports_day",
+        "exam_week",
+        "prize_giving",
+        "assembly",
+        "cultural",
+        "trip",
+        "camp",
+        "other"
+      ],
+      "description": "Event type"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "classes_involved": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "teacher_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "teacher_names": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "venues": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published",
+        "completed"
+      ],
+      "default": "draft"
+    },
+    "template_id": {
+      "type": "string",
+      "description": "Source template ID if generated from template"
+    },
+    "description": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "type",
+    "start_date"
+  ]
+}

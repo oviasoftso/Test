@@ -1,0 +1,54 @@
+{
+  "name": "CalendarEvent",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Event title"
+    },
+    "description": {
+      "type": "string",
+      "description": "Event description"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Event date"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date",
+      "description": "End date for multi-day events"
+    },
+    "time": {
+      "type": "string",
+      "description": "Event time"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "exam",
+        "meeting",
+        "holiday",
+        "event",
+        "deadline"
+      ],
+      "description": "Event type"
+    },
+    "visible_to": {
+      "type": "string",
+      "enum": [
+        "all",
+        "teachers",
+        "admin_only"
+      ],
+      "default": "all",
+      "description": "Visibility"
+    }
+  },
+  "required": [
+    "title",
+    "date",
+    "type"
+  ]
+}

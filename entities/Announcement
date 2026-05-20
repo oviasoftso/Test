@@ -1,0 +1,233 @@
+Build a full school management web application called "Ovisware School Intelligence System" for Marist Brothers Dete school. Use React + Tailwind CSS + shadcn/ui components + lucide-react icons + @tanstack/react-query for data fetching + framer-motion for animations.
+
+---
+
+## BRANDING & DESIGN
+- Primary color: #1e3a5f (dark navy blue)
+- Accent color: #c5a84a (gold)
+- Background: slate-50
+- Clean, modern admin dashboard aesthetic
+- Fully responsive — desktop sidebar layout + mobile-friendly views
+- App name: "Ovisware", subtitle: "Marist Brothers Dete"
+
+---
+
+## AUTHENTICATION & ROLES
+Use the platform's built-in auth. Support these user roles:
+- admin — full access to everything
+- secretary — access to most features except analytics
+- head_accountant — limited: Dashboard, Equipment, Messages, Calendar, Announcements
+- teacher — their own tailored menu
+
+---
+
+## LAYOUT
+- Fixed left sidebar (collapsible, w-60 collapsed to w-16) with navy background
+- Sidebar shows role-based navigation menus
+- Top bar with page title + user info + notification bell
+- Mobile: teachers get a PWA-style bottom navigation bar + colored header
+- Non-teacher mobile: slide-over sidebar
+
+---
+
+## ENTITIES (Database)
+Create the following entities:
+
+1. SchoolClass: name, form (Form 1–4, Lower Six, Upper Six), stream (General/Sciences/Arts/Commercials), class_teacher_id, class_teacher_name, student_count, subjects[]
+2. TimetableSlot: timetable_type (lesson/exam/sports/custom), day, period (1–10), date, subject, teacher_id, teacher_name, class_id, class_name, room, period_start, period_end, notes, ai_generated
+3. LeaveRequest: teacher_id, teacher_name, start_date, end_date, reason, type (sick/personal/family/professional/other), status (pending/approved/rejected), reviewer_notes
+4. Task: title, description, assigned_to_ids[], assigned_to_names[], deadline, priority (low/medium/urgent), status (pending/acknowledged/in_progress/completed/overdue), require_acknowledgment, attachment_url, proof_url, completion_note, acknowledged_by[]
+5. Announcement: title, body, priority (normal/important/urgent), visible_to (all/teachers/admin_only), author_name
+6. CalendarEvent: title, description, date, end_date, time, type (exam/meeting/holiday/event/deadline), visible_to
+7. AttendanceLog: teacher_id, teacher_name, date, status (present/absent/late/on_leave), notes
+8. Message: sender_id, sender_name, recipient_id, recipient_name, subject, body, is_read, thread_id
+9. EquipmentReport: title, description, category, quantity, unit_price, total_price, supplier, status (draft/submitted/approved/rejected), requested_by, attachment_url
+10. LessonNotification: teacher_id, teacher_name, subject, class_name, room, period, period_start, period_end, day, is_read, notification_type (lesson_reminder/next_class/timetable_updated)
+11. StudentObservation: student_name, class_name, teacher_id, teacher_name, subject, term (Term 1/2/3), current_grade (A–U), academic_trend (improving/stable/declining), strengths, concerns, behaviour_rating (excellent/good/fair/poor), attendance_note, talking_points, parent_action_needed, priority (low/medium/high/urgent)
+
+BOARDING entities:
+12. BoardingStudent: student_name, class_name, form, dormitory, bed_number, parent_name, parent_phone, medical_notes, status (present/on_leave/absent/sick)
+13. BoardingLeave: student_id, student_name, class_name, start_date, end_date, reason, parent_phone, status (pending/approved/rejected/returned), approved_by, notes
+14. RollCall: date, session (morning/evening/night), dormitory, student_id, student_name, status (present/absent/sick/on_leave), notes, recorded_by
+15. DiningLog: date, meal (breakfast/lunch/dinner/supper), student_id, student_name, dormitory, status (present/absent), recorded_by
+16. ClinicLog: student_name, class_name, date, complaint, treatment, medication, follow_up_date, referred_to_hospital, status (active/discharged/referred), nurse_name
+17. DisciplineLog: student_name, class_name, date, offense, description, severity (minor/moderate/serious), action_taken, reported_by, parent_notified, status (open/resolved/escalated)
+18. SecurityLog: date, shift (evening/night/early_morning), officer_name, patrol_completed, incidents, gates_locked, lights_checked, all_students_present, notes, status (pending/completed)
+19. SMSLog: recipient_name, recipient_phone, student_name, message, message_type (leave_approved/leave_rejected/absence_alert/discipline_notice/clinic_alert/general), status (queued/sent/failed), sent_by
+
+EVENT entities:
+20. SchoolEvent: name, type (sports_day/exam_week/prize_giving/assembly/cultural/trip/camp/other), start_date, end_date, classes_involved[], teacher_ids[], teacher_names[], venues[], status (draft/published/completed), template_id, description
+21. EventScheduleSlot: event_id, event_name, date, start_time, end_time, activity, venue, supervisor_id, supervisor_name, classes[], notes, slot_type (activity/break/ceremony/exam/transition)
+22. EventTemplate: name, event_type, description, slots[], venues_needed[], supervisor_roles[], used_count
+23. Venue: name, type (classroom/hall/lab/field/court/other), capacity, description, is_available
+
+---
+
+## PAGES & FEATURES
+
+### 1. Dashboard (/)
+- Personalized greeting with current date
+- Stats cards: total staff, pending tasks, upcoming events, active leave requests
+- Quick links grid to all major modules
+- Recent tasks list
+- Upcoming calendar events
+- Urgent announcements banner
+- Boarding summary stats (present/sick/on leave counts)
+- Admin-only action shortcuts
+
+### 2. Tasks (/tasks)
+- Admin creates tasks with title, description, priority, deadline, assigned teachers, optional file attachment
+- Teachers see their assigned tasks, can acknowledge, mark in-progress, complete with notes + proof upload
+- Filter by status and priority
+- Overdue detection
+
+### 3. Timetable Studio (/timetable)
+Tabbed interface with 4 views:
+- **Lesson Timetable**: Weekly grid (Mon–Fri/Sat, 8 periods). Filter by class or teacher. Drag-and-drop slots. Click cell to add/edit slot (subject, teacher, room, period times). Conflict detection (same teacher double-booked). Color-coded by subject. AI Generator Wizard (4-step: upload CSV or paste data → parse subjects/teachers/classes → AI generates optimized schedule → preview and save). Print/export.
+- **Exam Timetable**: Date-based grid for exam scheduling
+- **Sports Timetable**: Sports events scheduling
+- **Custom Events**: Other custom schedule types
+- Floating AI Assistant panel for schedule queries
+
+### 4. Timetable Intelligence (/timetable-intelligence)
+- AI-powered analytics on the timetable
+- Teacher workload distribution charts
+- Subject coverage analysis
+- Gap/clash detection
+- Recommendations for optimization
+
+### 5. Classes (/classes)
+- List all school classes with form, stream, class teacher, student count
+- Add/edit/delete classes
+- View subjects per class
+
+### 6. Staff Directory (/staff)
+- List all users/teachers
+- Filter by role
+- View profile details
+
+### 7. Attendance (/attendance)
+- Daily staff attendance tracking
+- Mark teachers present/absent/late/on_leave
+- View attendance history with date filtering
+- Summary stats
+
+### 8. Leave Requests (/leave-requests)
+- Teachers submit leave requests with dates, type, reason
+- Admin/secretary sees all requests, can approve/reject with notes
+- Status badges and filtering
+
+### 9. Equipment & Quotations (/equipment)
+- Teachers/staff submit equipment requests/quotations
+- Fields: title, description, category, quantity, unit price (auto-calculates total), supplier, file attachment
+- Admin reviews and approves/rejects
+- Status workflow
+
+### 10. Messages (/messages)
+- Internal messaging system
+- Compose messages to any user
+- Inbox/sent views
+- Mark as read
+- Thread support
+
+### 11. Announcements (/announcements)
+- Admin/secretary creates announcements with priority levels
+- Color-coded: normal (blue), important (amber), urgent (red)
+- Target audience: all / teachers / admin only
+- All users can view relevant announcements
+
+### 12. School Calendar (/calendar)
+- Monthly calendar view
+- Color-coded events by type (exam=red, meeting=blue, holiday=green, event=purple, deadline=orange)
+- Add/edit events with date range support
+- Filter by event type
+
+### 13. Analytics (/analytics)
+- Charts for: attendance trends, task completion rates, leave request patterns
+- Staff metrics overview
+- Recharts-based visualizations
+
+### 14. AI Assistant (/ai-assistant)
+- Chat interface with streaming AI responses
+- Context-aware school assistant
+- Can answer questions about timetables, schedules, policies
+- Uses InvokeLLM integration
+
+### 15. Substitute Finder (/substitute-finder)
+- When a teacher is absent, find available substitutes
+- Shows teacher availability based on their timetable
+- AI suggests best substitute based on subject match and workload
+- One-click assign substitute
+
+### 16. School Pulse (/school-pulse)
+- Anonymous staff wellbeing check-in
+- Rate mood (1–5), select emotions, write optional note
+- Aggregate dashboard showing team sentiment trends
+- Weekly/monthly trend charts
+
+### 17. PT Consultation (/report-writer)
+- Teachers log structured student observations throughout the term
+- Per observation: student name, class, subject, term, current grade, academic trend, strengths, concerns, behaviour rating, attendance note, talking points, parent action needed, priority
+- Dashboard: list observations by class, filter by student/priority/term
+- AI Brief Generator: select a student → AI synthesizes all observations into a full parent-teacher consultation brief including: overall picture, key talking points, questions to ask parents, recommended support actions, meeting tone
+- CRUD: add, edit, delete observations
+
+### 18. Event Scheduler (/event-scheduler)
+- List all school events (sports days, prize giving, exam weeks, etc.)
+- Create events with dates, involved classes, assigned teachers, venues
+- Event templates system: save reusable event structures
+- Per-event detail page with full schedule slots (time blocks with activities, venues, supervisors)
+- AI can generate a full event schedule from a template
+- Status: draft → published → completed
+
+### 19. Boarding Manager (/boarding)
+Tabbed dashboard for boarding house management:
+- **Students**: Register boarding students with dormitory, bed, parent contacts, medical notes. Update status (present/on_leave/absent/sick)
+- **Roll Call**: Record morning/evening/night roll calls per dormitory. Mark each student present/absent/sick/on_leave
+- **Leave**: Process student leave requests. Approve/reject. Simulate SMS to parent on status change
+- **Clinic**: Log student clinic visits: complaint, treatment, medication, follow-up. Mark referred to hospital
+- **Discipline**: Record discipline incidents with severity. Track parent notification. Resolve/escalate
+- **Dining**: Track meal attendance (breakfast/lunch/dinner/supper) per student
+- **Security**: Nightly security log: patrol completed, gates locked, lights checked, incidents
+- **SMS Log**: View log of all simulated SMS messages sent to parents
+
+### 20. Teacher Mobile View (/teacher-mobile)
+- PWA-optimized mobile interface for teachers
+- Bottom tab navigation: Home, Timetable, Tasks, Messages
+- Today's lesson schedule
+- Quick task acknowledgment
+- Mobile-first card layout
+
+---
+
+## SIDEBAR NAVIGATION BY ROLE
+
+**Admin**: Dashboard, Tasks, Timetable, Classes, Equipment, Messages, Calendar, Attendance, Leave Requests, Announcements, Analytics, Event Scheduler, Staff, Boarding, Timetable Intel, AI Assistant, Substitute Finder, School Pulse, PT Consultation
+
+**Secretary**: Dashboard, Tasks, Timetable, Classes, Equipment, Messages, Calendar, Attendance, Leave Requests, Announcements, Event Scheduler, Staff, Boarding, Timetable Intel, Substitute Finder, School Pulse
+
+**Head Accountant**: Dashboard, Equipment, Messages, Calendar, Announcements
+
+**Teacher**: Home, My Tasks, Timetable, Equipment, Messages, Calendar, Events, Leave Request, Announcements, AI Assistant, School Pulse, PT Consultation
+
+---
+
+## AI INTEGRATIONS
+Use the InvokeLLM integration for:
+1. Timetable generation — parse teacher/subject/class data and generate optimized weekly schedule
+2. Substitute finder — suggest best available substitute teacher
+3. PT Consultation briefs — synthesize student observations into consultation summaries
+4. AI Assistant chat — general school management queries
+5. Event schedule generation — generate time-blocked event schedule from template
+
+---
+
+## KEY UI PATTERNS
+- shadcn/ui Cards, Badges, Buttons, Dialogs, Selects, Tabs, Tables throughout
+- Color-coded status badges (pending=yellow, approved=green, rejected=red, urgent=red, etc.)
+- React Query for all data fetching with loading skeletons
+- Toast notifications for all CRUD operations
+- Confirmation dialogs before deletes
+- Empty states with helpful messages
+- Print-friendly timetable views
+- Drag-and-drop for timetable slots (@hello-pangea/dnd)

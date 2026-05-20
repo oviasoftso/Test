@@ -1,0 +1,34 @@
+{
+  "name": "Venue",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "classroom",
+        "hall",
+        "lab",
+        "field",
+        "court",
+        "other"
+      ]
+    },
+    "capacity": {
+      "type": "number"
+    },
+    "description": {
+      "type": "string"
+    },
+    "is_available": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "name",
+    "type"
+  ]
+}

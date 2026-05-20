@@ -1,0 +1,77 @@
+{
+  "name": "EquipmentReport",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Report title"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "broken",
+        "missing",
+        "replacement_needed"
+      ],
+      "description": "Type of report"
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed description"
+    },
+    "location": {
+      "type": "string",
+      "description": "Location of the item"
+    },
+    "photo_url": {
+      "type": "string",
+      "description": "Photo of the item"
+    },
+    "suggested_supplier": {
+      "type": "string",
+      "description": "Suggested supplier"
+    },
+    "quotation_url": {
+      "type": "string",
+      "description": "Quotation document URL"
+    },
+    "estimated_cost": {
+      "type": "number",
+      "description": "Estimated replacement cost"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "submitted",
+        "under_review",
+        "approved",
+        "rejected",
+        "ordered",
+        "completed"
+      ],
+      "default": "submitted",
+      "description": "Current status"
+    },
+    "reporter_name": {
+      "type": "string",
+      "description": "Name of the reporting teacher"
+    },
+    "reviewer_notes": {
+      "type": "string",
+      "description": "Notes from reviewer"
+    },
+    "final_quotation_url": {
+      "type": "string",
+      "description": "Final approved quotation"
+    },
+    "approved_amount": {
+      "type": "number",
+      "description": "Approved purchase amount"
+    }
+  },
+  "required": [
+    "title",
+    "type",
+    "description"
+  ]
+}

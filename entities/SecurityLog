@@ -1,0 +1,56 @@
+{
+  "name": "SecurityLog",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "shift": {
+      "type": "string",
+      "enum": [
+        "evening",
+        "night",
+        "early_morning"
+      ],
+      "default": "night"
+    },
+    "officer_name": {
+      "type": "string"
+    },
+    "patrol_completed": {
+      "type": "boolean",
+      "default": false
+    },
+    "incidents": {
+      "type": "string"
+    },
+    "gates_locked": {
+      "type": "boolean",
+      "default": false
+    },
+    "lights_checked": {
+      "type": "boolean",
+      "default": false
+    },
+    "all_students_present": {
+      "type": "boolean",
+      "default": true
+    },
+    "notes": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "completed"
+      ],
+      "default": "pending"
+    }
+  },
+  "required": [
+    "date",
+    "shift"
+  ]
+}
